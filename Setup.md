@@ -57,4 +57,4 @@ compileJava {
 ```
 
 ## A note about parameter names
-Grapefruit relies on parameter names to generate syntaxes on the fly. However, by default parameters are renamed to arg0, arg1, argN... Luckily there is a workaround, which makes sure that parameter names remain untouched when compiling our project. If you decide to skip this step the framework will still function properly, but the generated syntaxes will end up looking something like this: `root <arg0> <arg1> [arg2]`
+Grapefruit relies on parameter names to generate syntax messages on the fly. However, by default parameters are renamed to arg0, arg1, argN... Luckily there is a workaround, which makes sure that parameter names remain untouched when compiling our project. If you decide to skip this step the framework will still function properly, but the generated syntax messages will end up looking something like this: `root <arg0> <arg1> [arg2]`
