@@ -11,7 +11,7 @@ maven { url 'https://repo.danifoldi.com/repository/maven-releases/'}
 implementation 'grapefruit:grapefruit:${version}'
 ```
 
-**Parameter names**
+**Parameter names** *(See [note](https://github.com/HgeX/grapefruit/wiki/Setup#a-note-about-parameter-names))*
 ```gradle
 compileJava {
     options.compilerArgs << '-parameters'
@@ -38,7 +38,7 @@ compileJava {
 </dependency>
 ```
 
-**Parameter names** *(See )*
+**Parameter names** *(See [note](https://github.com/HgeX/grapefruit/wiki/Setup#a-note-about-parameter-names))*
 ```xml
 <build>
     <plugins>
