@@ -3,7 +3,7 @@ Please replace `${version}` with the latest version. You can find it by clicking
 ## Gradle
 **Repository**
 ```gradle
-maven { url 'https://repo.danifoldi.com/repository/maven-releases/'}
+maven { url 'https://repo.danifoldi.com/repository/maven-releases/' }
 ```
 
 **Dependency**
