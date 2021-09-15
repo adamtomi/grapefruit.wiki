@@ -182,6 +182,7 @@ public void onAsyncCommand(final @Source CommandSource source) {
 Now you have everything to dispatch your commands.
 ```java
 public class MyCommands implements CommandContainer {
+
     @CommandDefinition(route = "pm|dm|message", permission = "pm.permission")
     public void onPmCommand(final @Source CommandSource source,
                             final User user,
