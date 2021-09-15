@@ -153,7 +153,7 @@ public void onPmCommand(final @Source CommandSource source,
 }
 ```
 
-For now don't mind the `@Greedy` annotation, [this](https://github.com/HgeX/grapefruit/wiki/Custom-Modifiers) page has all the details about it. Aliases work with child commands as well:
+Don't mind the `@Greedy` annotation for now, [this](https://github.com/HgeX/grapefruit/wiki/Custom-Modifiers) page has all the details about it. Aliases work with child commands as well:
 ```java
 @CommandDefinition(route = "root|parent child|sub")
 public void onSomeCommand() {}
