@@ -1,4 +1,4 @@
-Please replace `${version}` with the latest version. You can find it by clicking [here](https://img.shields.io/nexus/r/grapefruit/grapefruit?nexusVersion=3&server=https%3A%2F%2Frepo.danifoldi.com).
+Please replace `${version}` with the latest version. You can find it by clicking [here](https://github.com/HgeX/grapefruit/releases).
 
 ## Gradle
 **Repository**
