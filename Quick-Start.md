@@ -128,7 +128,7 @@ public void onLoginCommand(final String username, final String password) {
 }
 ```
 
-`@CommandDefinition` has three fields:
+`@CommandDefinition` has three properties:
 - **route** *(required)*
 - **permission** *(optional, "" (empty string) by default)*
 - **runAsync** *(optional, false by default)*
