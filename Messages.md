@@ -19,3 +19,34 @@ Grapefruit currently has the following messages:
 | `STRING_REGEX_ERROR` | `parameter.string-regex-error` | `{input}`, `{regex}` |
 | `MISSING_FLAG_VALUE` | `parameter.missing-flag-value` | `{input}` |
 
+## Customizing Messages
+If you are looking to customize these messages, you will need to create a custom `MessageProvider`.
+```java
+public class MyMessageProvider implements MessageProvider {
+
+    @Override
+    public @NotNull String provide(final @NotNull MessageKey key) {
+        final String messageKey = key.key();
+        return runLogicToRetriveMessage(messageKey);
+    }
+}
+```
+
+This way you can store your messages in a file for instance. Now all you need is to register your message provider when building the command dispatcher:
+```java
+final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.get(CommandSource.class))
+        .withMessageProvider(new MyMessageProvider())
+        .build();
+```
+
+## Creating Custom Messages
+The only scenario where you would need to create custom messages is if you're adding custom parameter resolvers (more on that [here](https://github.com/HgeX/grapefruit/wiki/Custom-Parameters)). Creating a `MessageKey` is as simple as it gets. It's recommended to make it constant to make sure that you can access it easily whe(n|r)ever you need it.
+```java
+public final class MyMessageKeys {
+    public static final MessageKey CUSTOM_MESSAGE_KEY = MessageKey.of("my.custom.message-key");
+    
+    private MyMessageKeys() {}
+}
+```
+
+Please note that custom message keys aren't supported by the default message provider, so you'll need to write your own implementation.
