@@ -51,7 +51,7 @@ final CommandAuthorizer<CommandSource> authorizer = CommandSource::isPermitted
 If you don't need permissions and permission checks, you safely skip this step, Grapefruit by default allows users to execute every command (if no permission and/or authorizer is present).
 
 ## Async Executor
-As you'll se later, Grapefruit let's you decide whether a command should be executed on a separate thread or not. By default `ForkJoinPool#commonPool` is used, but you are free to use your own `Executor` if you prefer that.
+As you'll se later, Grapefruit let's you decide whether a command should be executed on a separate thread or not. By default `ForkJoinPool#commonPool` is used, but you are free to use your own `java.util.concurrent.Executor` if you prefer that.
 ```java
 final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.get(CommandSource.class))
                 .withAsyncExecutor(myCustomExecutor)
