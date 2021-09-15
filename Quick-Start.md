@@ -1,5 +1,5 @@
 ## Creating A Dispatcher
-Now that you have Grapefruit installed, you can start writing our code. First, you need to create a `CommandDispatcher`. You can do so by using `CommandDispatcherBuilder` which you can acquire by calling `CommandDispatcher#builder`. This method will expect a `TypeToken<YourCommandSourceType>` object.
+Now that you have Grapefruit installed, the fun part begins. First, you need to create a `CommandDispatcher`. You can do so by using `CommandDispatcherBuilder` which you can acquire by calling `CommandDispatcher#builder`. This method will expect a `TypeToken<YourCommandSourceType>` object.
 
 ### Basics
 
