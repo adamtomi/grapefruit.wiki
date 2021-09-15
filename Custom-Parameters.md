@@ -18,6 +18,7 @@ Both primitives and their object counterparts are supported.
 So now that you've seen the list of builtin resolvers, you're probably thinking about adding your own ones. Let me give you a simple example.
 ```java
 public final class MyMessageKeys {
+    /* The message could be something like this: "Could not find user with name '{name}'." */
     public static final MessageKey USER_NOT_FOUND = MessageKey.of("parameter.user-not-found");
 
     private MyMessageKeys() {}
@@ -56,4 +57,37 @@ public class UserResolver extends AbstractParamterResolver<CommandSource, User> 
                 .toList();
     }
 }
+```
+Every time a string has to be transformed into an object the corresponding resolver's `resolve` function is called. It either successfully converts the string or throws a `ParameterResolutionException` indicating that the given argument isn't correct.
+
+Some platforms support listing suggestions (Minecraft would be a great example of that) while the user is typing the command; this feature makes using commands much more seamless. `ParameterResolver#listSuggestions` is in charge of collecting all the possible options and returning it as a list. There is no need to filter the to-be-returned options here, the dispatcher will do that for you.
+
+Resolvers have a third method, called `suggestionsNeedValidation`. This method determines whether arguments should be validated before returing suggestions for it. By default this method returns true, and in most cases you shouldn't override it to make it return false.
+
+## Registering Custom Resolvers
+The only item left on your TODO list is to register your resolver.
+```java
+final UserManager userManager = //...
+final CommandDispatcher<CommandSource> dispatcher = //...
+dispatcher.resolvers().registerResolver(new UserResolver(userManager));
+```
+
+Please note that you need to register every custom resolver BEFORE registering any commands, otherwise you'll see lots of errors popping up. 
+
+## Named Resolvers
+Let's say you have two or more resolvers for the same type of argument and you need to differentiate between them. If you're in such a situation, first of all you might want to reconsider if you really need more resolvers. If the answer is yes, then here's the solution.
+```java
+final UserManager userManager = //...
+final CommandDispatcher<CommandSource> dispatcher = //...
+final ResolverRegistry<CommandSource> resolverRegistry = dispatcher.resolvers();
+resolverRegistry.registerResolver(new UserResolver(userManager));
+resolverRegistry.registerNamedResolver("other-user-resolver", new OtherUserResolver(userManager));
+```
+
+Now you have two different user resolvers. You can specify which one you wish to use by annotating the desired parameter with `@Resolver`. If the annotation is missing, the default resolver will be used.
+```java
+@CommandDefinition(route = "demo")
+public void onCommand(final @Source CommandSource source,
+                      final User user,
+                      final @Resolver("other-user-resolver") User otherUser) {}
 ```
