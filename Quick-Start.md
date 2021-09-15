@@ -1,4 +1,7 @@
+## Creating A Dispatcher
 Now that you have Grapefruit installed, you can start writing our code. First, you need to create a `CommandDispatcher`. You can do so by using `CommandDispatcherBuilder` which you can acquire by calling `CommandDispatcher#builder`. This method will expect a `TypeToken<YourCommandSourceType>` object.
+
+### Basics
 
 ```java
 public class CommandSource {
@@ -29,7 +32,7 @@ final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(Ty
 
 As you can see, `CommandDispatcherBuilder` has a few functions: `withAuthorizer`, `withAsyncExecutor`, `withMessageProvider`, `withMessenger` and `withRegistrationHandler`. So what are these?
 
-## Authorizer
+### Authorizer
 Grapefruit allows you to specify permissions for each command to make them available only to a certain group of users. However, it doesn't know how to check whether a user is allowed to execute a certain command. That's where `CommandAuthorizer` comes in. You can create a class and implement it, or you can use a lamdba expression as shown above.
 
 Implementing `CommandAuthorizer` looks something like this:
@@ -50,7 +53,7 @@ final CommandAuthorizer<CommandSource> authorizer = CommandSource::isPermitted
 
 If you don't need permissions and permission checks, you safely skip this step, Grapefruit by default allows users to execute every command (if no permission and/or authorizer is present).
 
-## Async Executor
+### Async Executor
 As you'll se later, Grapefruit let's you decide whether a command should be executed on a separate thread or not. By default `ForkJoinPool#commonPool` is used, but you are free to use your own `java.util.concurrent.Executor` if you prefer that.
 ```java
 final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.get(CommandSource.class))
@@ -58,10 +61,10 @@ final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(Ty
                 .build();
 ```
 
-## Message Provider
+### Message Provider
 Messages have their own wiki page, you can find it by clicking [here](https://github.com/HgeX/grapefruit/wiki/Messages).
 
-## Messenger
+### Messenger
 Messenger is responsible for displaying messages to your CommandSource. Grapefruit by default uses a `java.lang.System.Logger` instance to achieve this, so if you are fine with that, you can skip this section. However, in case you need a little bit more sophisticated approach, it's possible to create your own `Messenger`. Just as `CommandAuthorizer`, `Messenger` is also a functional interface, so it's up to you whether you use lamda expressions or a custom class implementing it.
 
 ```java
@@ -78,7 +81,7 @@ public class MyMessenger implements Messenger<CommandSource> {
 final Messenger messenger = CommandSource::print
 ```
 
-## Registration Handler
+### Registration Handler
 On certain platforms you might need additional registration logic for each command (a great example could be Minecraft plugins, where you need to register all your commands so that the server can execute them). The easiest way is to use a custom registration handler, like so:
 ```java
 public class MyRegistrationHandler implements CommandRegistrationHandler<CommandSource> {
