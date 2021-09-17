@@ -10,7 +10,7 @@ Grapefruit comes with a couple of builtin resolvers, however you'll most likely 
 - Float
 - Double
 - Long
-- String *(Single, `@Quotable`, `@Greedy`; you can find out more about the latter two by clicking [here](https://github.com/HgeX/grapefruit/wiki/Custom-Modifiers))*
+- String *(Single, `@Quotable`, `@Greedy`; you can find out more about the latter two by clicking [here](https://github.com/HgeX/grapefruit/wiki/Parameter-Modifiers))*
 
 Both primitives and their object counterparts are supported.
 
