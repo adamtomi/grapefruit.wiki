@@ -119,7 +119,7 @@ final CommandDispatcher<CommandSource> dispatcher = //...
 dispatcher.registerCommands(new MyCommands());
 ```
 
-Every class that contains commands need to implement `CommandContainer`. You use methods to write your command logic and then mark these methods with `@CommandDefinition` so that the dispatcher recognizes them upon registration. If you're wondering why CommandSource is annotated with `@Source`, you can find out more about that [here](https://github.com/HgeX/grapefruit/wiki/Custom-Modifiers). In case you don't need the source object for your command logic, you can omit it completely:
+Every class that contains commands need to implement `CommandContainer`. You use methods to write your command logic and then mark these methods with `@CommandDefinition` so that the dispatcher recognizes them upon registration. If you're wondering why CommandSource is annotated with `@Source`, you can find out more about that [here](https://github.com/HgeX/grapefruit/wiki/Parameter-Modifiers). In case you don't need the source object for your command logic, you can omit it completely:
 ```java
 @CommandDefinition(route = "login")
 public void onLoginCommand(final String username, final String password) {
@@ -153,7 +153,7 @@ public void onPmCommand(final @Source CommandSource source,
 }
 ```
 
-Don't mind the `@Greedy` annotation for now, [this](https://github.com/HgeX/grapefruit/wiki/Custom-Modifiers) page has all the details about it. Aliases work with child commands as well:
+Don't mind the `@Greedy` annotation for now, [this](https://github.com/HgeX/grapefruit/wiki/Parameter-Modifiers) page has all the details about it. Aliases work with child commands as well:
 ```java
 @CommandDefinition(route = "root|parent child|sub")
 public void onSomeCommand() {}
