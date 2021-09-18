@@ -1,4 +1,4 @@
-Please replace `${version}` with the latest version. You can find it by clicking [here](https://github.com/HgeX/grapefruit/releases).
+Please replace the `${version}` placeholder to the latest version. You can find it by clicking [here](https://github.com/HgeX/grapefruit/releases).
 
 ## Gradle
 **Repository**
