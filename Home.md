@@ -1,3 +1,4 @@
+# Setup
 Please replace the `${version}` placeholder to the latest version. You can find it by clicking [here](https://github.com/HgeX/grapefruit/releases).
 
 ## Gradle
