@@ -36,9 +36,9 @@ public class UserMapper extends AbstractParamterMapper<CommandSource, User> {
     }
 
     @Override
-    public @NotNull User resolve(final @NotNull CommandContext<CommandSource> context,
-                                 final @NotNull Queue<CommandInput> args,
-                                 final @NotNull AnnotationList modifiers) throws ParameterMappingException {
+    public @NotNull User map(final @NotNull CommandContext<CommandSource> context,
+                             final @NotNull Queue<CommandInput> args,
+                             final @NotNull AnnotationList modifiers) throws ParameterMappingException {
         final String rawInput = args.element().rawArg();
         return this.userManager.findUser(rawInput)
                 .orElseThrow(() -> new ParameterMappingException(Message.of(
