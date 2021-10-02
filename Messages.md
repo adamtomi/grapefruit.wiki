@@ -30,7 +30,7 @@ public class MyMessageProvider implements MessageProvider {
     @Override
     public @NotNull String provide(final @NotNull MessageKey key) {
         final String messageKey = key.key();
-        return runLogicToRetriveMessage(messageKey);
+        return runLogicToRetrieveMessage(messageKey);
     }
 }
 ```
