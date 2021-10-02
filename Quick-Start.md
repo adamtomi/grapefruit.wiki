@@ -24,7 +24,7 @@ public class CommandSource {
 In this example the above class will represent a command source. Now create a dispatcher.
 
 ```java
-final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.get(CommandSource.class))
+final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.of(CommandSource.class))
         .withMessenger(CommandSource::print)
         .withAuthorizer(CommandSource::isPermitted)
         .build();
@@ -56,7 +56,7 @@ If you don't need permissions and permission checks, you safely skip this step, 
 ### Async Executor
 As you'll se later, Grapefruit let's you decide whether a command should be executed on a separate thread or not. By default `ForkJoinPool#commonPool` is used, but you are free to use your own `java.util.concurrent.Executor` if you prefer that.
 ```java
-final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.get(CommandSource.class))
+final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.of(CommandSource.class))
                 .withAsyncExecutor(myCustomExecutor)
                 .build();
 ```
@@ -98,7 +98,7 @@ public class MyRegistrationHandler implements CommandRegistrationHandler<Command
 
 And then pass it to the dispatcher builder:
 ```java
-final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.get(CommandSource.class))
+final CommandDispatcher<CommandSource> dispatcher = CommandDispatcher.builder(TypeToken.of(CommandSource.class))
         .withRegistrationHandler(new MyRegistrationHandler())
         .build();
 ```
