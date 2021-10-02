@@ -25,7 +25,7 @@ public final class MyMessageKeys {
 }
 ```
 
-Imagine that we have a `UserManager` class which stores users mapped to their names. Writing a custom resolver to retrieve users is really simple.
+Imagine that we have a `UserManager` class which stores users mapped to their names. Writing a custom mapper to retrieve users is really simple.
 ```java
 public class UserMapper extends AbstractParamterMapper<CommandSource, User> {
     private final UserManager userManager;
@@ -65,7 +65,7 @@ Some platforms support listing suggestions (Minecraft would be a great example o
 Mappers have a third method, called `suggestionsNeedValidation`. This method determines whether arguments should be validated before returing suggestions for it. By default this method returns true, and in most cases you shouldn't override it to make it return false.
 
 ## Registering Custom Mappers
-The only item left on your TODO list is to register your resolver.
+The only item left on your TODO list is to register your mapper.
 ```java
 final UserManager userManager = //...
 final CommandDispatcher<CommandSource> dispatcher = //...
