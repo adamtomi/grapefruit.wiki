@@ -81,7 +81,7 @@ final UserManager userManager = //...
 final CommandDispatcher<CommandSource> dispatcher = //...
 final MapperRegistry<CommandSource> mapperRegistry = dispatcher.mappers();
 mapperRegistry.registerMapper(new UserMapper(userManager));
-mapperRegistry.registerNamedMapper("other-user-resolver", new OtherUserMapper(userManager));
+mapperRegistry.registerNamedMapper("other-user-mapper", new OtherUserMapper(userManager));
 ```
 
 Now you have two different user mappers. You can specify which one you wish to use by annotating the desired parameter with `@Mapper`. If the annotation is missing, the default mapper will be used.
