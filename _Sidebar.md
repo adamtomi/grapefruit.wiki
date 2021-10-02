@@ -1,5 +1,5 @@
 **Content:**
-- [Setup (Maven/Gradle)](https://github.com/HgeX/grapefruit/wiki/Setup)
+- [Setup (Maven/Gradle)](https://github.com/HgeX/grapefruit/wiki/)
 - [Quick Start](https://github.com/HgeX/grapefruit/wiki/Quick-Start)
 - [Everything About Messages](https://github.com/HgeX/grapefruit/wiki/Messages)
 - [Custom Parameters](https://github.com/HgeX/grapefruit/wiki/Custom-Parameters)
