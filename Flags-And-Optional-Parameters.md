@@ -2,9 +2,11 @@
 Both optional and flag parameters are optional; this is where the similarities end.
 
 ## Major differences
-All standard parameters (including optionals) are parsed from the command line based on their indexes. The nth parameter of a command will receive the nth parameter from the command line (given that there is such a parameter and the mapping process doesn't fail). Flag values on the other hand are specified alongside their names (or shorthands). This means that the order of the flags doesn't matter.
+All standard parameters (including optionals) are parsed from the command line based on their indexes. The nth parameter of a command will receive the nth parameter from the command line (given that there is such a parameter and the mapping process doesn't fail). Flag values on the other hand are specified alongside their names (or shorthands). This means that flags can be specified in any order.
 
-## Flag properties
-All flag parameters have a name and might have a shorthand as well. A shorthand is only one character long and is usually (but not necessarily) the first character of the name, for instance: name is `flag-name`, shorthand is `f`
+## Specifying flags
+There are two main formats: `--<flag-name>` or `-shorthand`. Say the flag name is "flag" and the shorthand is "f", the two formats look like: `--flag` and `-f`. Shorthands can be grouped together like this: `-abc 10 hello-there 76.14` where `a` is an integer flag, `b` is a string flag and `c` is a double flag.
 
-## 
+## Flag types
+Most flags have a name and a value, like `--flag 98`. In this case, `--flag` is the flag name and `98` is the value. Flags whose values is of type boolean are called presence flags, and can be simplified. Specifying them means true, otherwise the value is false.
+
