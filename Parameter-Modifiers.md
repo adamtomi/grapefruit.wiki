@@ -45,7 +45,7 @@ public class UserMapper extends AbstractParamterMapper<CommandSource, User> {
         final String rawInput = args.element().rawArg();
         final User user = this.userManager.findUser(rawInput).orElseThrow(() -> new ParameterMappingException(Message.of(
                         MyMessageKeys.USER_NOT_FOUND,
-                        Template.of("{name}", rawInput)));
+                        Template.of("{name}", rawInput))));
         if (modifiers.has(IsAdmin.class) && !user.isAdmin()) {
              throw new ParameterMappingException(Message.of(MyMessageKeys.USER_NOT_ADMIN, Template.of("{name}", rawInput)));
         }
