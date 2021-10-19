@@ -3,7 +3,7 @@
 - [Quick Start](https://github.com/HgeX/grapefruit/wiki/Quick-Start)
 - [Everything About Messages](https://github.com/HgeX/grapefruit/wiki/Messages)
 - [Custom Parameters](https://github.com/HgeX/grapefruit/wiki/Custom-Parameters)
-- [Custom Modifiers](https://github.com/HgeX/grapefruit/wiki/Parameter-Modifiers)
+- [Parameter Modifiers](https://github.com/HgeX/grapefruit/wiki/Parameter-Modifiers)
 - [Listeners](https://github.com/HgeX/grapefruit/wiki/Listeners)
 - [Flags And Optional Parameters](https://github.com/HgeX/grapefruit/wiki/Flags-And-Optional-Parameters)
 - [Complex Example](https://github.com/HgeX/grapefruit/wiki/Complex-Example)
