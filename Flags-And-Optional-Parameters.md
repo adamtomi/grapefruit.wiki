@@ -1,16 +1,4 @@
-## Similarities
-Both optional and flag parameters are optional; this is where the similarities end.
-
-## Major differences
-All standard parameters (including optionals) are parsed from the command line based on their indexes. The nth parameter of a command will receive the nth parameter from the command line (given that there is such a parameter and the mapping process doesn't fail). Flag values on the other hand are specified alongside their names (or shorthands). This means that flags can be specified in any order.
-
-## Specifying flags
-There are two main formats: `--<flag-name>` or `-shorthand`. Say the flag name is "flag" and the shorthand is "f", the two formats look like: `--flag` and `-f`. Shorthands can be grouped together like this: `-abc 10 hello-there 76.14` where `a` is an integer flag, `b` is a string flag and `c` is a double flag.
-
-## Flag types
-Most flags have a name and a value, like `--flag 98`. In this case, `--flag` is the flag name and `98` is the value. Flags whose values is of type boolean are called presence flags, and can be simplified. Specifying them means the value should be true, otherwise the value is false.
-
-## Defining flag arguments
+## Defining Flag Parameters
 It's as easy as it gets, really ;) :
 ```java
 @CommandDefinition(route = "test")
@@ -27,4 +15,46 @@ public void testCommand(final @Flag(value = "some-flag", shorthand = 's') int co
 }
 ```
 
-Now it's up to the user whether they prefer the name, or use the shorthand instead (which would look like this: `test -s 10`). If there are more then one parameters (not just flags, but any kind of parameters), it is possible to specify flags in any order, as long as all the route itself is first *(meaning that `--some-flag 10 test` is invalid and will result in an error)*.
+Now it's up to the user whether they prefer the name, or use the shorthand instead (which would look like this: `test -s 10`). If there are more then one parameters (not just flags, but any kind of parameters), it is possible to specify flags in any order, as long as all the route itself is first *(meaning that `--some-flag 10 test` is invalid and will result in an error)*. Let me give you an example:
+```java
+@CommandDefinition(route = "test")
+public void testCommand(final @Flag(value = "some-flag", shorthand = 's') int count,
+                        final @Flag(value = "other-flag", shorthand = 'o') boolean someBoolean,
+                        final @Flag(value = "another-flag", shorthand = 'a') String someString) {
+
+}
+```
+In the above case these inputs are all valid *(these aren't the only valid options)*:
+- `test --some-flag 10 --other-flag --another-flag Hello`
+- `test --another-flag Hello -s 10 --other-flag`
+- `test -osa 10 Hello`
+- `test-o --another-flag Hello -s 10`
+- `test`
+
+The reason `other-flag` didn't receive any values is because it's type is boolean, so grapefruit converts it into a presence (or boolean) flag. The value of these kind of flags depends on whether they're specified or not. If so, the value is true, otherwise false.
+
+The third example might seem weird or invalid at first glance, but it's indeed a valid syntax. These are called flag groups; basically flags are grouped together using their shorthands (which means that flags without shorthands cannot be grouped). The syntax is pretty straightforward: `-<shorthand-0><shorthand-1><shorthand-2> <value-0> <value-1> <value-2>`. Flag groups don't have to include all flags, so technically `test -sa 10 Hello --other-flag` is also a valid input for the above case.
+
+## Defining Optional Parameters
+Couldn't be more straightforward. :)
+```java
+@CommandDefinition(route = "test")
+public void testCommand(final @OptParam String optionalparameter) {
+    System.out.println(optionalParameter);
+}
+```
+
+In the above case dispatching just `test` won't fail, since the only parameter of the command is optional. It is allowed to have multiple optional parameters, like this:
+```java
+@CommandDefinition(route = "test")
+public void testCommand(final @OptParam String someString,
+                        final @OptParam int someInt,
+                        final @OptParam boolean someBoolean) {
+}
+```
+
+## Similarities
+Flags and optional parameter are optional (which means that it's okay to omit them). Their default values are `null` for objects, and the default primitive values for primitive types.
+
+## Which One To Choose
+It really comes down to personal preference, I personally favor flags purely because in my opinion, they're much more powerful.
