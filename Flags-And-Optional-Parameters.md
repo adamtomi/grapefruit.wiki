@@ -27,4 +27,4 @@ public void testCommand(final @Flag(value = "some-flag", shorthand = 's') int co
 }
 ```
 
-Now it's up to the user whether they prefer the name, or use the shorthand instead (which would look like this: `test -s 10`).
+Now it's up to the user whether they prefer the name, or use the shorthand instead (which would look like this: `test -s 10`). If there are more then one parameters (not just flags, but any kind of parameters), it is possible to specify flags in any order, as long as all the route itself is first *(meaning that `--some-flag 10 test` is invalid and will result in an error)*.
