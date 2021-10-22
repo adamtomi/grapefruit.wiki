@@ -199,3 +199,30 @@ final CommandSource source = new CommandSource();
 source.addPermission("pm.permission");
 dispatcher.dispatchCommand(source, "pm john Hello there!");
 ```
+
+## Redirecting Commands
+Grapefruit makes it possible to create so called redirect command nodes that basically - you guessed it - redirect to another. This means, that it is possible to have command `somecommand` be a shortcut for `some long command route`. Let's see it in action:
+```java
+
+@Redirect(from = "test")
+@CommandDefinition(route = "parent child grandchild")
+public void testCommand(final @Source CommandSource source) {
+    System.out.println("Hello there!");
+}
+```
+
+`@Redirect` is repeatable meaning that you can have as many nodes redirecting to a certain command, as you wish. Please note however, that a the route to redirect from cannot be the same as your commands route *(in other words `Redirect#from` and `CommandDefinition#route` can't be the same)*. `@Redirect` supports aliases just as `@CommandDefinition` does.
+
+If the command you want to redirect to has parameters, you need to specify a value for them using `Redirect#arguments`.
+```java
+
+@Redirect(from = "test", arguments = {"10", "Hello there!"})
+@CommandDefinition(route = "parent child grandchild")
+public void testCommand(final @Source CommandSource source, final int count, final @Greedy String message) {
+    for (int i = 0; i < count; i++) {
+        System.out.println(message);
+    }
+}
+```
+
+In the above case dispatching `parent child grandchild` will fail, since the command has two parameters, but `test` won't since arguments provided by the user will be ignored, and the predefined values will be taken into account.
