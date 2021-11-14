@@ -227,7 +227,7 @@ public void testCommand(final @Source CommandSource source, final int count, fin
 
 In the above case dispatching `parent child grandchild` will fail, since the command has two parameters, but `test` won't since arguments provided by the user will be ignored, and the predefined values will be taken into account.
 
-## CommandContext As A Parameters
+## CommandContext As Parameter
 `CommandContext` (just like the source of the command) is a "shadow" parameter, meaning that while being a parameter of a certain command method, no user specified input is required for it. However, similarly how the source has to be the first parameter of the method, `CommandContext` **must be the last one**.
 ```java
 @CommandDefinition(route = "test")
